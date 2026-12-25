@@ -77,19 +77,19 @@ SUCCESS_CRITERION = "20 hedef kilitleme denemesinin en az 18’inde kulenin 3 s 
 ORIGINALITY_ITEMS: List[Tuple[str, str]] = [
     (
         "Gecikmeye dayanıklı 360° denetim: ",
-        "Açı geri beslemesi olmayan sürekli dönen servolarda kablosuz kamera gecikmesinin oluşturduğu salınım, adım-ve-bekle darbeleri ve 180 ms yön değişim freniyle giderilmiştir.",
+        "Açı geri beslemesiz sürekli dönen servolarda Wi-Fi gecikmesinden doğan salınım, adım-ve-bekle darbeleri ve 180 ms frenle giderilmiştir.",
     ),
     (
         "Hibrit otonom ve manuel komuta: ",
-        "Tek arayüzden manuel klavye/telefon yönlendirmesi ile otonom avuç içi takibi arasında anlık geçiş ve ters yön koruma freni sağlanmıştır.",
+        "Tek arayüzden klavye/telefon yönlendirmesi ile otonom avuç içi takibi arasında anlık geçiş ve ters yön koruması sağlanmıştır.",
     ),
     (
         "Dağıtık gömülü mimari: ",
-        "Görüntü alma ESP32-CAM’de, yapay zekâ işleme bilgisayarda, gerçek zamanlı eyleyici sürüşü ise Arduino Uno’da ayrıştırılarak donanım maliyeti düşürülmüştür.",
+        "Görüntü alma ESP32-CAM’de, yapay zekâ işleme bilgisayarda, gerçek zamanlı sürüş Arduino Uno’da ayrıştırılarak maliyet düşürülmüştür.",
     ),
     (
         "Anlık mobil izleme ve bildirim: ",
-        "Yerel web uygulaması ve bildirim kanalı ile telefon üzerinden canlı izleme, yönlendirme ve düşman uyarısı birleştirilmiştir.",
+        "Yerel web uygulaması ve bildirim kanalı ile telefondan canlı izleme, yönlendirme ve düşman uyarısı birleştirilmiştir.",
     ),
 ]
 
@@ -130,8 +130,9 @@ HARDWARE_ROWS: List[Tuple[str, str]] = [
 ]
 
 EXPERIMENT_INTRO = (
-    "Deneyler oda ışığında, 1,0–1,5 m mesafede, 20 hedef kilitleme denemesi ve "
-    "40 açık/kapalı el hareketiyle gerçekleştirilmiştir."
+    "Oda ışığında, 1,0–1,5 m mesafede her yöntem için 20 kilitleme (n = 20) ve 40 el ayrımı "
+    "yapılmıştır. Göz güvenliği için ≤ 5 mW lazer yalnızca göz hizasının altında, el üzerine "
+    "ve kilit izniyle çalıştırılmıştır."
 )
 
 RESULTS_ROWS: List[Tuple[str, str, str]] = [
@@ -156,7 +157,7 @@ REFERENCES: List[str] = [
     "1. Corke, P. (2017). Robotics, Vision and Control (2. bs.). Springer.",
     "2. Lugaresi, C. vd. (2019). MediaPipe: A framework for building perception pipelines. arXiv:1906.08172.",
     "3. Bradski, G. (2000). The OpenCV Library. Dr. Dobb's Journal, 25(11), 120–125.",
-    "4. Espressif Systems. (2024). ESP32-CAM Teknik Belgeleri. docs.espressif.com",
+    "4. Espressif Systems. (2024). ESP32 Teknik Belgeleri. https://docs.espressif.com/projects/esp-idf/en/latest/esp32/",
 ]
 QR_NOTE = "Proje kaynak kodları, fotoğraflar ve canlı test videoları için QR kodu okutunuz."
 
@@ -365,20 +366,20 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
     for title_part, desc_part in ORIGINALITY_ITEMS:
         po = tf_orig.add_paragraph()
         po.alignment = PP_ALIGN.JUSTIFY
-        po.space_after = Pt(2.5)
-        _add_run(po, "• " + title_part, 11.6, bold=True)
-        _add_run(po, desc_part, 11.6)
+        po.space_after = Pt(2.0)
+        _add_run(po, "• " + title_part, 11.5, bold=True)
+        _add_run(po, desc_part, 11.5)
 
     # ================== 5) PROJENİN MATERYALİ VE YÖNTEMİ ==================
     _add_card(slide, 11.8, 190.8, 273.4, 162.0)
-    tf_mh = _add_textbox(slide, 17.0, 194.2, 263.0, 6.8)
+    tf_mh = _add_textbox(slide, 17.0, 194.0, 263.0, 6.4)
     _add_section_heading(tf_mh, "PROJENİN MATERYALİ VE YÖNTEMİ:")
 
-    # Şekil 1: Blok diyagramı (tam genişlik, 258 × 31.45 mm)
+    # Şekil 1: Blok diyagramı (1:1 A3 ölçeği: 263.0 × 33.0 mm -> tüm yazılar >= 9,1 pt)
     slide.shapes.add_picture(
-        str(ASSETS_DIR / "sekil1_blok_diyagrami.png"), Mm(19.5), Mm(200.6), width=Mm(258.0)
+        str(ASSETS_DIR / "sekil1_blok_diyagrami.png"), Mm(17.0), Mm(200.2), width=Mm(263.0), height=Mm(33.0)
     )
-    tf_c1 = _add_textbox(slide, 17.0, 232.3, 263.0, 5.0)
+    tf_c1 = _add_textbox(slide, 17.0, 233.5, 263.0, 4.8)
     pc1 = tf_c1.paragraphs[0]
     pc1.alignment = PP_ALIGN.LEFT
     _add_run(pc1, "Şekil 1. ", 10.0, bold=True)
@@ -388,53 +389,53 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
         10.0,
     )
 
-    # --- Alt 3 Sütun (y = 238.2 .. 348.8 -> 110.6 mm temiz alan!) ---
-    # Sütun 1: Yöntem adımları (x=17.0, w=86.5)
-    tf_m1 = _add_textbox(slide, 17.0, 238.2, 86.5, 110.5)
+    # --- Alt 3 Sütun (y = 239.2 .. 350.0 -> 110.8 mm temiz alan) ---
+    # Sütun 1: Yöntem adımları (x=17.0, w=86.0)
+    tf_m1 = _add_textbox(slide, 17.0, 239.2, 86.0, 110.5)
     p_mh1 = tf_m1.paragraphs[0]
     p_mh1.space_after = Pt(1.8)
     _add_run(p_mh1, "Yöntem adımları", 11.0, bold=True)
     for st_title, st_desc in METHOD_STEPS:
         ps = tf_m1.add_paragraph()
         ps.alignment = PP_ALIGN.JUSTIFY
-        ps.space_after = Pt(2.0)
+        ps.space_after = Pt(1.8)
         _add_run(ps, st_title, 11.0, bold=True)
         _add_run(ps, st_desc, 11.0)
 
-    # Sütun 2: Tablo 1 + Şekil 2 (x=107.0, w=84.5)
-    tf_t1 = _add_textbox(slide, 107.0, 238.2, 84.5, 4.8)
+    # Sütun 2: Tablo 1 + Şekil 2 (x=106.5, w=84.5)
+    tf_t1 = _add_textbox(slide, 106.5, 239.2, 84.5, 4.6)
     pt1 = tf_t1.paragraphs[0]
     _add_run(pt1, "Tablo 1. ", 10.0, bold=True)
     _add_run(pt1, "Donanım ve yazılım bileşenleri", 10.0)
 
-    tbl1_shape = slide.shapes.add_table(len(HARDWARE_ROWS) + 1, 2, Mm(107.0), Mm(243.2), Mm(84.5), Mm(37.0))
+    tbl1_shape = slide.shapes.add_table(len(HARDWARE_ROWS) + 1, 2, Mm(106.5), Mm(244.0), Mm(84.5), Mm(36.0))
     _style_table(tbl1_shape.table, [24.5, 60.0], ["Bileşen", "Model / araç"], HARDWARE_ROWS)
 
-    # Şekil 2: 78.0 × 50.65 mm -> y = 286.5 .. 337.15
+    # Şekil 2: Gerçek prototip fotoğrafı (1:1 A3 ölçeği: 84.0 × 51.0 mm -> etiketler >= 9,2 pt)
     slide.shapes.add_picture(
-        str(ASSETS_DIR / "sekil2_prototip.png"), Mm(110.2), Mm(286.5), width=Mm(78.0)
+        str(ASSETS_DIR / "sekil2_prototip.png"), Mm(106.8), Mm(285.5), width=Mm(84.0), height=Mm(51.0)
     )
-    tf_c2 = _add_textbox(slide, 107.0, 338.8, 84.5, 6.5)
+    tf_c2 = _add_textbox(slide, 106.5, 338.0, 84.5, 9.0)
     pc2 = tf_c2.paragraphs[0]
     pc2.alignment = PP_ALIGN.CENTER
     _add_run(pc2, "Şekil 2. ", 10.0, bold=True)
-    _add_run(pc2, "ATA-PARS kule prototipi ve eksen yerleşimi.", 10.0)
+    _add_run(pc2, "Kurulan ATA-PARS prototipi ve eksen yerleşimi.", 10.0)
 
     # Sütun 3: Deney + Tablo 2 + Şekil 3 (x=195.5, w=84.5)
-    tf_exp = _add_textbox(slide, 195.5, 238.2, 84.5, 19.5)
+    tf_exp = _add_textbox(slide, 195.5, 239.2, 84.5, 26.5)
     pe0 = tf_exp.paragraphs[0]
-    pe0.space_after = Pt(1.2)
-    _add_run(pe0, "Deney ve sonuçlar", 11.0, bold=True)
+    pe0.space_after = Pt(1.0)
+    _add_run(pe0, "Deney, güvenlik ve sonuçlar", 11.0, bold=True)
     pe1 = tf_exp.add_paragraph()
     pe1.alignment = PP_ALIGN.JUSTIFY
-    _add_run(pe1, EXPERIMENT_INTRO, 11.0)
+    _add_run(pe1, EXPERIMENT_INTRO, 10.6)
 
-    tf_t2 = _add_textbox(slide, 195.5, 258.2, 84.5, 4.8)
+    tf_t2 = _add_textbox(slide, 195.5, 266.2, 84.5, 4.6)
     pt2 = tf_t2.paragraphs[0]
     _add_run(pt2, "Tablo 2. ", 10.0, bold=True)
     _add_run(pt2, "Hedeflenen ve ölçülen değerler", 10.0)
 
-    tbl2_shape = slide.shapes.add_table(len(RESULTS_ROWS) + 1, 3, Mm(195.5), Mm(263.2), Mm(84.5), Mm(32.0))
+    tbl2_shape = slide.shapes.add_table(len(RESULTS_ROWS) + 1, 3, Mm(195.5), Mm(271.0), Mm(84.5), Mm(28.5))
     _style_table(
         tbl2_shape.table,
         [43.5, 20.5, 20.5],
@@ -443,15 +444,15 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
         align_right_cols=(1, 2),
     )
 
-    # Şekil 3: 76.0 × 39.60 mm -> y = 298.0 .. 337.60
+    # Şekil 3: 1:1 A3 ölçeği: 84.0 × 38.0 mm -> tüm yazılar >= 9,2 pt
     slide.shapes.add_picture(
-        str(ASSETS_DIR / "sekil3_grafik.png"), Mm(199.7), Mm(298.0), width=Mm(76.0)
+        str(ASSETS_DIR / "sekil3_grafik.png"), Mm(195.8), Mm(301.2), width=Mm(84.0), height=Mm(38.0)
     )
-    tf_c3 = _add_textbox(slide, 195.5, 338.8, 84.5, 6.5)
+    tf_c3 = _add_textbox(slide, 195.5, 340.0, 84.5, 9.0)
     pc3 = tf_c3.paragraphs[0]
     pc3.alignment = PP_ALIGN.CENTER
     _add_run(pc3, "Şekil 3. ", 10.0, bold=True)
-    _add_run(pc3, "Denetim yöntemine göre ortalama sapma (px).", 10.0)
+    _add_run(pc3, "Yöntemlere göre sapma (her yöntem için n = 20).", 10.0)
 
     # ================== 6) PROJEDEN BEKLENEN ÇIKTILAR VE KAZANIMLAR ==================
     _add_card(slide, 11.8, 356.4, 166.5, 57.1)
@@ -569,41 +570,41 @@ def build_html_and_pdf(html_path: Path, pdf_path: Path, leader: str, researchers
   .orig-list li {{ margin-bottom: 1.8mm; }}
 
   /* 5. MATERYAL VE YÖNTEM */
-  .method-card {{ height: 162.0mm; display: flex; flex-direction: column; }}
-  .fig1-img {{ width: 100%; height: 30.8mm; object-fit: contain; display: block; }}
-  .caption {{ font-size: 10pt; line-height: 1.15; margin-top: 0.6mm; margin-bottom: 1.6mm; }}
+  .method-card {{ height: 164.0mm; display: flex; flex-direction: column; }}
+  .fig1-img {{ width: 263.0mm; height: 33.0mm; object-fit: contain; display: block; margin: 0 auto; }}
+  .caption {{ font-size: 10pt; line-height: 1.13; margin-top: 0.4mm; margin-bottom: 1.2mm; }}
   .caption.center {{ text-align: center; }}
   .method-grid {{
     flex: 1;
-    display: grid; grid-template-columns: 1.02fr 0.99fr 0.99fr; gap: 4.0mm;
+    display: grid; grid-template-columns: 86.0mm 84.5mm 84.5mm; justify-content: space-between;
     align-items: stretch;
   }}
   .m-col {{ display: flex; flex-direction: column; justify-content: space-between; }}
-  .m-sub {{ font-size: 11pt; font-weight: 700; margin-bottom: 1.0mm; }}
-  .steps p {{ font-size: 11pt; line-height: 1.18; text-align: justify; margin-bottom: 1.6mm; }}
-  .tbl-cap {{ font-size: 10pt; margin-bottom: 0.8mm; }}
+  .m-sub {{ font-size: 11pt; font-weight: 700; margin-bottom: 0.8mm; }}
+  .steps p {{ font-size: 11pt; line-height: 1.17; text-align: justify; margin-bottom: 1.5mm; }}
+  .tbl-cap {{ font-size: 10pt; margin-bottom: 0.6mm; }}
   table.data {{
-    width: 100%; border-collapse: collapse; font-size: 9.7pt; margin-bottom: 1.5mm;
+    width: 100%; border-collapse: collapse; font-size: 9.7pt; margin-bottom: 1.2mm;
   }}
   table.data th, table.data td {{
-    border: 0.35mm solid #B8CFE2; padding: 0.78mm 1.4mm; line-height: 1.14;
+    border: 0.35mm solid #B8CFE2; padding: 0.65mm 1.3mm; line-height: 1.12;
   }}
   table.data th {{ background: #DCEEFB; font-weight: 700; text-align: left; }}
   table.data tr:nth-child(even) td {{ background: #F6FAFE; }}
   table.data .c {{ text-align: center; }}
-  .fig2-img {{ width: 78mm; max-height: 51mm; object-fit: contain; display: block; margin: 1.2mm auto 0.8mm; }}
-  .exp-p {{ font-size: 11pt; line-height: 1.16; text-align: justify; margin-bottom: 1.4mm; }}
-  .fig3-img {{ width: 76mm; max-height: 39.5mm; object-fit: contain; display: block; margin: 1.2mm auto 0.8mm; }}
+  .fig2-img {{ width: 84.0mm; height: 51.0mm; object-fit: contain; display: block; margin: 1.0mm auto 0.6mm; }}
+  .exp-p {{ font-size: 10.6pt; line-height: 1.14; text-align: justify; margin-bottom: 1.2mm; }}
+  .fig3-img {{ width: 84.0mm; height: 38.0mm; object-fit: contain; display: block; margin: 0.8mm auto 0.5mm; }}
 
   /* 6-7. ALT SATIR */
   .row-bottom {{ display: grid; grid-template-columns: 166.5mm 1fr; gap: 4.8mm; flex: 1; }}
-  .out-list {{ padding-left: 4.5mm; font-size: 11.5pt; line-height: 1.21; text-align: justify; }}
-  .out-list li {{ margin-bottom: 1.5mm; }}
+  .out-list {{ padding-left: 4.5mm; font-size: 11.4pt; line-height: 1.19; text-align: justify; }}
+  .out-list li {{ margin-bottom: 1.3mm; }}
   .ref-box {{ display: flex; flex-direction: column; justify-content: space-between; }}
-  .refs p {{ font-size: 9.2pt; line-height: 1.20; margin-bottom: 0.9mm; }}
-  .qr-row {{ display: flex; align-items: center; gap: 3.0mm; margin-top: 1.0mm; }}
-  .qr-img {{ width: 21.5mm; height: 21.5mm; object-fit: contain; flex-shrink: 0; }}
-  .qr-txt {{ font-size: 9.5pt; line-height: 1.22; }}
+  .refs p {{ font-size: 9.0pt; line-height: 1.16; margin-bottom: 0.7mm; overflow-wrap: anywhere; }}
+  .qr-row {{ display: flex; align-items: center; gap: 3.0mm; margin-top: 0.8mm; }}
+  .qr-img {{ width: 21.0mm; height: 21.0mm; object-fit: contain; flex-shrink: 0; }}
+  .qr-txt {{ font-size: 9.4pt; line-height: 1.20; }}
 </style>
 </head>
 <body>
@@ -669,13 +670,13 @@ def build_html_and_pdf(html_path: Path, pdf_path: Path, leader: str, researchers
         </div>
         <div>
           <img class="fig2-img" src="assets/sekil2_prototip.png" alt="ATA-PARS Prototip">
-          <div class="caption center" style="margin-bottom:0;"><b>Şekil 2.</b> ATA-PARS kule prototipi ve eksen yerleşimi.</div>
+          <div class="caption center" style="margin-bottom:0;"><b>Şekil 2.</b> Kurulan ATA-PARS prototipi ve eksen yerleşimi.</div>
         </div>
       </div>
 
       <div class="m-col">
         <div>
-          <div class="m-sub">Deney ve sonuçlar</div>
+          <div class="m-sub">Deney, güvenlik ve sonuçlar</div>
           <p class="exp-p">{EXPERIMENT_INTRO}</p>
           <div class="tbl-cap"><b>Tablo 2.</b> Hedeflenen ve ölçülen değerler</div>
           <table class="data">
@@ -685,7 +686,7 @@ def build_html_and_pdf(html_path: Path, pdf_path: Path, leader: str, researchers
         </div>
         <div>
           <img class="fig3-img" src="assets/sekil3_grafik.png" alt="Sapma Grafiği">
-          <div class="caption center" style="margin-bottom:0;"><b>Şekil 3.</b> Denetim yöntemine göre ortalama sapma (px).</div>
+          <div class="caption center" style="margin-bottom:0;"><b>Şekil 3.</b> Yöntemlere göre sapma (her yöntem için n = 20).</div>
         </div>
       </div>
     </div>
@@ -745,9 +746,9 @@ def build_html_and_pdf(html_path: Path, pdf_path: Path, leader: str, researchers
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="ATA-PARS A3 Poster Oluşturucu")
-    parser.add_argument("--grup", type=str, default="", help="Grup kodu (boş bırakılırsa ATAPARS_Poster)")
+    parser.add_argument("--grup", type=str, default="G01", help="Grup kodu (kural: GrupNo_ATAPARS_Poster.pdf)")
     parser.add_argument("--yurutucu", type=str, default="Taha MURAT", help="Proje yürütücüsü")
-    parser.add_argument("--arastirmacilar", type=str, default="Taha MURAT", help="Araştırmacılar")
+    parser.add_argument("--arastirmacilar", type=str, default="Bireysel proje", help="Araştırmacılar")
     parser.add_argument(
         "--qr-url",
         type=str,

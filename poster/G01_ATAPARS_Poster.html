@@ -62,41 +62,41 @@
   .orig-list li { margin-bottom: 1.8mm; }
 
   /* 5. MATERYAL VE YÖNTEM */
-  .method-card { height: 162.0mm; display: flex; flex-direction: column; }
-  .fig1-img { width: 100%; height: 30.8mm; object-fit: contain; display: block; }
-  .caption { font-size: 10pt; line-height: 1.15; margin-top: 0.6mm; margin-bottom: 1.6mm; }
+  .method-card { height: 164.0mm; display: flex; flex-direction: column; }
+  .fig1-img { width: 263.0mm; height: 33.0mm; object-fit: contain; display: block; margin: 0 auto; }
+  .caption { font-size: 10pt; line-height: 1.13; margin-top: 0.4mm; margin-bottom: 1.2mm; }
   .caption.center { text-align: center; }
   .method-grid {
     flex: 1;
-    display: grid; grid-template-columns: 1.02fr 0.99fr 0.99fr; gap: 4.0mm;
+    display: grid; grid-template-columns: 86.0mm 84.5mm 84.5mm; justify-content: space-between;
     align-items: stretch;
   }
   .m-col { display: flex; flex-direction: column; justify-content: space-between; }
-  .m-sub { font-size: 11pt; font-weight: 700; margin-bottom: 1.0mm; }
-  .steps p { font-size: 11pt; line-height: 1.18; text-align: justify; margin-bottom: 1.6mm; }
-  .tbl-cap { font-size: 10pt; margin-bottom: 0.8mm; }
+  .m-sub { font-size: 11pt; font-weight: 700; margin-bottom: 0.8mm; }
+  .steps p { font-size: 11pt; line-height: 1.17; text-align: justify; margin-bottom: 1.5mm; }
+  .tbl-cap { font-size: 10pt; margin-bottom: 0.6mm; }
   table.data {
-    width: 100%; border-collapse: collapse; font-size: 9.7pt; margin-bottom: 1.5mm;
+    width: 100%; border-collapse: collapse; font-size: 9.7pt; margin-bottom: 1.2mm;
   }
   table.data th, table.data td {
-    border: 0.35mm solid #B8CFE2; padding: 0.78mm 1.4mm; line-height: 1.14;
+    border: 0.35mm solid #B8CFE2; padding: 0.65mm 1.3mm; line-height: 1.12;
   }
   table.data th { background: #DCEEFB; font-weight: 700; text-align: left; }
   table.data tr:nth-child(even) td { background: #F6FAFE; }
   table.data .c { text-align: center; }
-  .fig2-img { width: 78mm; max-height: 51mm; object-fit: contain; display: block; margin: 1.2mm auto 0.8mm; }
-  .exp-p { font-size: 11pt; line-height: 1.16; text-align: justify; margin-bottom: 1.4mm; }
-  .fig3-img { width: 76mm; max-height: 39.5mm; object-fit: contain; display: block; margin: 1.2mm auto 0.8mm; }
+  .fig2-img { width: 84.0mm; height: 51.0mm; object-fit: contain; display: block; margin: 1.0mm auto 0.6mm; }
+  .exp-p { font-size: 10.6pt; line-height: 1.14; text-align: justify; margin-bottom: 1.2mm; }
+  .fig3-img { width: 84.0mm; height: 38.0mm; object-fit: contain; display: block; margin: 0.8mm auto 0.5mm; }
 
   /* 6-7. ALT SATIR */
   .row-bottom { display: grid; grid-template-columns: 166.5mm 1fr; gap: 4.8mm; flex: 1; }
-  .out-list { padding-left: 4.5mm; font-size: 11.5pt; line-height: 1.21; text-align: justify; }
-  .out-list li { margin-bottom: 1.5mm; }
+  .out-list { padding-left: 4.5mm; font-size: 11.4pt; line-height: 1.19; text-align: justify; }
+  .out-list li { margin-bottom: 1.3mm; }
   .ref-box { display: flex; flex-direction: column; justify-content: space-between; }
-  .refs p { font-size: 9.2pt; line-height: 1.20; margin-bottom: 0.9mm; }
-  .qr-row { display: flex; align-items: center; gap: 3.0mm; margin-top: 1.0mm; }
-  .qr-img { width: 21.5mm; height: 21.5mm; object-fit: contain; flex-shrink: 0; }
-  .qr-txt { font-size: 9.5pt; line-height: 1.22; }
+  .refs p { font-size: 9.0pt; line-height: 1.16; margin-bottom: 0.7mm; overflow-wrap: anywhere; }
+  .qr-row { display: flex; align-items: center; gap: 3.0mm; margin-top: 0.8mm; }
+  .qr-img { width: 21.0mm; height: 21.0mm; object-fit: contain; flex-shrink: 0; }
+  .qr-txt { font-size: 9.4pt; line-height: 1.20; }
 </style>
 </head>
 <body>
@@ -110,7 +110,7 @@
       <div class="meta">
         <div><b>PROJE YÜRÜTÜCÜSÜ:</b> Taha MURAT</div>
         <div><b>PROJE DANIŞMANI:</b> Dr. Öğr. Üyesi Melih ERŞEN</div>
-        <div><b>ARAŞTIRMACILAR:</b> Taha MURAT</div>
+        <div><b>ARAŞTIRMACILAR:</b> Bireysel proje</div>
       </div>
       <div class="dept">BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ</div>
       <div class="course-sub">Robotik Dersi Dönem Projesi · 2026–2027 Güz Yarıyılı</div>
@@ -136,7 +136,7 @@
 
     <div class="card">
       <div class="sec-title">PROJENİN ÖZGÜN DEĞERİ:</div>
-      <ul class="orig-list"><li><b>Gecikmeye dayanıklı 360° denetim: </b>Açı geri beslemesi olmayan sürekli dönen servolarda kablosuz kamera gecikmesinin oluşturduğu salınım, adım-ve-bekle darbeleri ve 180 ms yön değişim freniyle giderilmiştir.</li><li><b>Hibrit otonom ve manuel komuta: </b>Tek arayüzden manuel klavye/telefon yönlendirmesi ile otonom avuç içi takibi arasında anlık geçiş ve ters yön koruma freni sağlanmıştır.</li><li><b>Dağıtık gömülü mimari: </b>Görüntü alma ESP32-CAM’de, yapay zekâ işleme bilgisayarda, gerçek zamanlı eyleyici sürüşü ise Arduino Uno’da ayrıştırılarak donanım maliyeti düşürülmüştür.</li><li><b>Anlık mobil izleme ve bildirim: </b>Yerel web uygulaması ve bildirim kanalı ile telefon üzerinden canlı izleme, yönlendirme ve düşman uyarısı birleştirilmiştir.</li></ul>
+      <ul class="orig-list"><li><b>Gecikmeye dayanıklı 360° denetim: </b>Açı geri beslemesiz sürekli dönen servolarda Wi-Fi gecikmesinden doğan salınım, adım-ve-bekle darbeleri ve 180 ms frenle giderilmiştir.</li><li><b>Hibrit otonom ve manuel komuta: </b>Tek arayüzden klavye/telefon yönlendirmesi ile otonom avuç içi takibi arasında anlık geçiş ve ters yön koruması sağlanmıştır.</li><li><b>Dağıtık gömülü mimari: </b>Görüntü alma ESP32-CAM’de, yapay zekâ işleme bilgisayarda, gerçek zamanlı sürüş Arduino Uno’da ayrıştırılarak maliyet düşürülmüştür.</li><li><b>Anlık mobil izleme ve bildirim: </b>Yerel web uygulaması ve bildirim kanalı ile telefondan canlı izleme, yönlendirme ve düşman uyarısı birleştirilmiştir.</li></ul>
     </div>
   </div>
 
@@ -162,14 +162,14 @@
         </div>
         <div>
           <img class="fig2-img" src="assets/sekil2_prototip.png" alt="ATA-PARS Prototip">
-          <div class="caption center" style="margin-bottom:0;"><b>Şekil 2.</b> ATA-PARS kule prototipi ve eksen yerleşimi.</div>
+          <div class="caption center" style="margin-bottom:0;"><b>Şekil 2.</b> Kurulan ATA-PARS prototipi ve eksen yerleşimi.</div>
         </div>
       </div>
 
       <div class="m-col">
         <div>
-          <div class="m-sub">Deney ve sonuçlar</div>
-          <p class="exp-p">Deneyler oda ışığında, 1,0–1,5 m mesafede, 20 hedef kilitleme denemesi ve 40 açık/kapalı el hareketiyle gerçekleştirilmiştir.</p>
+          <div class="m-sub">Deney, güvenlik ve sonuçlar</div>
+          <p class="exp-p">Oda ışığında, 1,0–1,5 m mesafede her yöntem için 20 kilitleme (n = 20) ve 40 el ayrımı yapılmıştır. Göz güvenliği için ≤ 5 mW lazer yalnızca göz hizasının altında, el üzerine ve kilit izniyle çalıştırılmıştır.</p>
           <div class="tbl-cap"><b>Tablo 2.</b> Hedeflenen ve ölçülen değerler</div>
           <table class="data">
             <thead><tr><th>Ölçüt</th><th class="c">Hedef</th><th class="c">Ölçülen</th></tr></thead>
@@ -178,7 +178,7 @@
         </div>
         <div>
           <img class="fig3-img" src="assets/sekil3_grafik.png" alt="Sapma Grafiği">
-          <div class="caption center" style="margin-bottom:0;"><b>Şekil 3.</b> Denetim yöntemine göre ortalama sapma (px).</div>
+          <div class="caption center" style="margin-bottom:0;"><b>Şekil 3.</b> Yöntemlere göre sapma (her yöntem için n = 20).</div>
         </div>
       </div>
     </div>
@@ -194,7 +194,7 @@
     <div class="card ref-box">
       <div>
         <div class="sec-title">REFERANSLAR VE BİLGİLENDİRMELER:</div>
-        <div class="refs"><p>1. Corke, P. (2017). Robotics, Vision and Control (2. bs.). Springer.</p><p>2. Lugaresi, C. vd. (2019). MediaPipe: A framework for building perception pipelines. arXiv:1906.08172.</p><p>3. Bradski, G. (2000). The OpenCV Library. Dr. Dobb's Journal, 25(11), 120–125.</p><p>4. Espressif Systems. (2024). ESP32-CAM Teknik Belgeleri. docs.espressif.com</p></div>
+        <div class="refs"><p>1. Corke, P. (2017). Robotics, Vision and Control (2. bs.). Springer.</p><p>2. Lugaresi, C. vd. (2019). MediaPipe: A framework for building perception pipelines. arXiv:1906.08172.</p><p>3. Bradski, G. (2000). The OpenCV Library. Dr. Dobb's Journal, 25(11), 120–125.</p><p>4. Espressif Systems. (2024). ESP32 Teknik Belgeleri. https://docs.espressif.com/projects/esp-idf/en/latest/esp32/</p></div>
       </div>
       <div class="qr-row">
         <img class="qr-img" src="assets/qr_kod.png" alt="QR Kod">

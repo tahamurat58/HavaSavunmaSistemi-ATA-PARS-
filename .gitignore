@@ -17,6 +17,5 @@ models/*.task
 models/*.pt
 *.pt
 
-# Eski taslak poster dosyaları
-poster/G01_ATAPARS_Poster.*
+# Geçici poster önbellekleri
 poster/__pycache__/
