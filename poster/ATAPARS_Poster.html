@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>ATA-PARS Proje Posteri (A3 Dikey)</title>
+<style>
+  @page { size: 297mm 420mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 297mm; height: 420mm;
+    background: #0071C1;
+    font-family: "Times New Roman", Times, serif;
+    color: #111827;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    position: relative;
+    width: 297mm; height: 420mm;
+    background: #0071C1;
+    padding: 6.5mm 11.8mm 6.5mm 11.8mm;
+    display: flex; flex-direction: column; gap: 3.6mm;
+  }
+  .card {
+    background: #FFFFFF;
+    border-radius: 4.2mm;
+    padding: 3.6mm 5.0mm;
+    overflow: hidden;
+  }
+  .sec-title {
+    font-size: 12pt; font-weight: 700; text-decoration: underline;
+    text-transform: uppercase; margin-bottom: 1.6mm; letter-spacing: 0.1px;
+  }
+  /* 1. BAŞLIK */
+  .header-card {
+    height: 51.5mm;
+    display: flex; align-items: center; gap: 5.5mm;
+    padding: 3.0mm 5.5mm;
+  }
+  .logo { width: 44mm; height: 44mm; object-fit: contain; flex-shrink: 0; }
+  .hdr-right { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .proj-title {
+    font-size: 18.5pt; font-weight: 700; text-align: center; line-height: 1.14;
+    margin-bottom: 1.4mm;
+  }
+  .meta { font-size: 12pt; line-height: 1.24; margin-left: 6mm; margin-bottom: 1.4mm; }
+  .dept { font-size: 16pt; font-weight: 700; text-align: center; line-height: 1.10; }
+  .course-sub { font-size: 10.5pt; color: #374151; text-align: center; margin-top: 0.4mm; }
+
+  /* 2. ÖZET */
+  .abs-card { height: 45.5mm; }
+  .abs-text { font-size: 12pt; line-height: 1.20; text-align: justify; margin-bottom: 1.6mm; }
+  .kw { font-size: 12pt; }
+
+  /* 3-4. İKİLİ SATIR */
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4.8mm; height: 76.5mm; }
+  .body-p { font-size: 11.8pt; line-height: 1.19; text-align: justify; margin-bottom: 1.5mm; }
+  .sub-h { font-size: 11.8pt; font-weight: 700; margin-bottom: 0.9mm; }
+  ul.clean { padding-left: 4.5mm; font-size: 11.5pt; line-height: 1.19; text-align: justify; }
+  ul.clean li { margin-bottom: 0.9mm; }
+  .orig-list { padding-left: 4.5mm; font-size: 11.6pt; line-height: 1.21; text-align: justify; }
+  .orig-list li { margin-bottom: 1.8mm; }
+
+  /* 5. MATERYAL VE YÖNTEM */
+  .method-card { height: 162.0mm; display: flex; flex-direction: column; }
+  .fig1-img { width: 100%; height: 30.8mm; object-fit: contain; display: block; }
+  .caption { font-size: 10pt; line-height: 1.15; margin-top: 0.6mm; margin-bottom: 1.6mm; }
+  .caption.center { text-align: center; }
+  .method-grid {
+    flex: 1;
+    display: grid; grid-template-columns: 1.02fr 0.99fr 0.99fr; gap: 4.0mm;
+    align-items: stretch;
+  }
+  .m-col { display: flex; flex-direction: column; justify-content: space-between; }
+  .m-sub { font-size: 11pt; font-weight: 700; margin-bottom: 1.0mm; }
+  .steps p { font-size: 11pt; line-height: 1.18; text-align: justify; margin-bottom: 1.6mm; }
+  .tbl-cap { font-size: 10pt; margin-bottom: 0.8mm; }
+  table.data {
+    width: 100%; border-collapse: collapse; font-size: 9.7pt; margin-bottom: 1.5mm;
+  }
+  table.data th, table.data td {
+    border: 0.35mm solid #B8CFE2; padding: 0.78mm 1.4mm; line-height: 1.14;
+  }
+  table.data th { background: #DCEEFB; font-weight: 700; text-align: left; }
+  table.data tr:nth-child(even) td { background: #F6FAFE; }
+  table.data .c { text-align: center; }
+  .fig2-img { width: 78mm; max-height: 51mm; object-fit: contain; display: block; margin: 1.2mm auto 0.8mm; }
+  .exp-p { font-size: 11pt; line-height: 1.16; text-align: justify; margin-bottom: 1.4mm; }
+  .fig3-img { width: 76mm; max-height: 39.5mm; object-fit: contain; display: block; margin: 1.2mm auto 0.8mm; }
+
+  /* 6-7. ALT SATIR */
+  .row-bottom { display: grid; grid-template-columns: 166.5mm 1fr; gap: 4.8mm; flex: 1; }
+  .out-list { padding-left: 4.5mm; font-size: 11.5pt; line-height: 1.21; text-align: justify; }
+  .out-list li { margin-bottom: 1.5mm; }
+  .ref-box { display: flex; flex-direction: column; justify-content: space-between; }
+  .refs p { font-size: 9.2pt; line-height: 1.20; margin-bottom: 0.9mm; }
+  .qr-row { display: flex; align-items: center; gap: 3.0mm; margin-top: 1.0mm; }
+  .qr-img { width: 21.5mm; height: 21.5mm; object-fit: contain; flex-shrink: 0; }
+  .qr-txt { font-size: 9.5pt; line-height: 1.22; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 1. BAŞLIK BLOĞU -->
+  <div class="card header-card">
+    <img class="logo" src="assets/kayseri_uni_logo.png" alt="Kayseri Üniversitesi">
+    <div class="hdr-right">
+      <div class="proj-title">ESP32-CAM TABANLI,<br>OTONOM HEDEF TAKİP VE UYARI KULESİ (ATA-PARS)</div>
+      <div class="meta">
+        <div><b>PROJE YÜRÜTÜCÜSÜ:</b> Taha MURAT</div>
+        <div><b>PROJE DANIŞMANI:</b> Dr. Öğr. Üyesi Melih ERŞEN</div>
+        <div><b>ARAŞTIRMACILAR:</b> Taha MURAT</div>
+      </div>
+      <div class="dept">BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ</div>
+      <div class="course-sub">Robotik Dersi Dönem Projesi · 2026–2027 Güz Yarıyılı</div>
+    </div>
+  </div>
+
+  <!-- 2. PROJENİN ÖZETİ -->
+  <div class="card abs-card">
+    <div class="sec-title">PROJENİN ÖZETİ:</div>
+    <p class="abs-text">Bu projede açık el hareketini düşman hedef kabul eden iki eksenli (pan-tilt) otonom bir takip ve uyarı kulesi geliştirilmiştir. ESP32-CAM modülünden kablosuz (Wi-Fi) aktarılan görüntüler bilgisayarda Python, OpenCV ve MediaPipe ile işlenerek 21 el eklem noktasından avuç içi merkezi belirlenmiştir. Sürekli dönen çift MG996R 360° servo, gecikmeye dayanıklı adım-ve-bekle kapalı döngü denetimiyle hedefi kamera merkezine hizalamaktadır. Sistem ayrıca 5 V lazer işaretleme, çok tonlu pasif buzzer ve anlık telefon bildirimi sunmaktadır. Yapılan 20 test denemesinin 19’unda hedef ±20 piksel içine ortalama 13,5 piksel sapmayla kilitlenmiştir.</p>
+    <p class="kw"><b>Anahtar Kelimeler:</b> görsel servo kontrolü, kapalı döngü denetim, avuç içi tespiti, pan-tilt mekanizması, mobil telemetri</p>
+  </div>
+
+  <!-- 3 & 4. AMAÇ/HEDEFLER ve ÖZGÜN DEĞER -->
+  <div class="row-2">
+    <div class="card">
+      <div class="sec-title">PROJENİN AMAÇ VE HEDEFLERİ:</div>
+      <p class="body-p">Bu projenin amacı, kablosuz kamera görüntüsünden açık el hedefini algılayarak iki eksenli kuleyi hedef merkezine hizalayan, lazer ve sesli uyarı destekli uzaktan kontrollü bir takip sistemi geliştirmektir.</p>
+      <div class="sub-h">Ölçülebilir hedefler</div>
+      <ul class="clean"><li>Açık el avuç içi merkezinin kamera merkezine en fazla ±20 px sapmayla kilitlenmesi,</li><li>Açık el ile kapalı yumruk ayrımının en az %95 doğrulukla yapılması,</li><li>Görüntü işleme ve kablosuz akış döngüsünün en az 12 Hz hızda çalışması,</li><li>İletişim kesintisinde 250 ms içinde servolar, lazer ve buzzer’ın güvenli durması.</li></ul>
+      <p class="body-p" style="margin-top:2.2mm;margin-bottom:0;"><b>Başarı ölçütü:</b> 20 hedef kilitleme denemesinin en az 18’inde kulenin 3 s içinde hedef merkezine salınımsız oturması.</p>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">PROJENİN ÖZGÜN DEĞERİ:</div>
+      <ul class="orig-list"><li><b>Gecikmeye dayanıklı 360° denetim: </b>Açı geri beslemesi olmayan sürekli dönen servolarda kablosuz kamera gecikmesinin oluşturduğu salınım, adım-ve-bekle darbeleri ve 180 ms yön değişim freniyle giderilmiştir.</li><li><b>Hibrit otonom ve manuel komuta: </b>Tek arayüzden manuel klavye/telefon yönlendirmesi ile otonom avuç içi takibi arasında anlık geçiş ve ters yön koruma freni sağlanmıştır.</li><li><b>Dağıtık gömülü mimari: </b>Görüntü alma ESP32-CAM’de, yapay zekâ işleme bilgisayarda, gerçek zamanlı eyleyici sürüşü ise Arduino Uno’da ayrıştırılarak donanım maliyeti düşürülmüştür.</li><li><b>Anlık mobil izleme ve bildirim: </b>Yerel web uygulaması ve bildirim kanalı ile telefon üzerinden canlı izleme, yönlendirme ve düşman uyarısı birleştirilmiştir.</li></ul>
+    </div>
+  </div>
+
+  <!-- 5. PROJENİN MATERYALİ VE YÖNTEMİ -->
+  <div class="card method-card">
+    <div class="sec-title">PROJENİN MATERYALİ VE YÖNTEMİ:</div>
+    <img class="fig1-img" src="assets/sekil1_blok_diyagrami.png" alt="Blok Diyagramı">
+    <div class="caption"><b>Şekil 1.</b> Sistemin blok diyagramı (görüntü kulede alınır, bilgisayarda işlenir, komutlar Arduino’ya ve mobil uygulamaya iletilir).</div>
+
+    <div class="method-grid">
+      <div class="steps">
+        <div class="m-sub">Yöntem adımları</div>
+        <p><b>1. Görüntü aktarımı: </b>ESP32-CAM, 160 MHz ve 11 dBm güçle 640×480 MJPEG akışını Wi-Fi ile bilgisayara aktarır.</p><p><b>2. Avuç içi tespiti: </b>MediaPipe ile 21 eklem bulunur; bilek (0) ve parmak köklerinden (5, 9, 13, 17) avuç merkezi (cx, cy) hesaplanır.</p><p><b>3. Görsel hata: </b>Merkez sapmaları ex = cx − W/2 ve ey = cy − H/2 olarak bulunur; ≥ 4 parmak açıksa takip başlar.</p><p><b>4. Görsel servo kontrolü: </b>Kapalı döngü denetimde hata bölgesine göre 42–88 ms hız darbesi ve 95–115 ms fren uygulanır; ±20 px içinde detach() yapılır.</p><p><b>5. Kararlılık ve güvenlik: </b>Yön değişiminde 180 ms fren, 3 adımlı ters yön koruması ve Arduino’da 250 ms watchdog çalışır.</p><p><b>6. Uyarı ve mobil erişim: </b>Tespitte 880–1175 Hz, kilitte 1568–1760 Hz, lazerde 2400 Hz buzzer tonu üretilir ve telefona bildirim gider.</p>
+      </div>
+
+      <div class="m-col">
+        <div>
+          <div class="tbl-cap"><b>Tablo 1.</b> Donanım ve yazılım bileşenleri</div>
+          <table class="data">
+            <thead><tr><th style="width:30%;">Bileşen</th><th>Model / araç</th></tr></thead>
+            <tbody><tr><td>Kamera</td><td>ESP32-CAM (OV2640)</td></tr><tr><td>Denetleyici</td><td>Arduino Uno (ATmega328P)</td></tr><tr><td>Eyleyiciler</td><td>2 × MG996R 360° (D9, D10)</td></tr><tr><td>İşaret / Ses</td><td>KY-008 lazer (D7), buzzer (D8)</td></tr><tr><td>Güç</td><td>12 V adaptör + 5,1 V regülatör</td></tr><tr><td>Yazılım</td><td>Python 3.12, OpenCV, MediaPipe</td></tr></tbody>
+          </table>
+        </div>
+        <div>
+          <img class="fig2-img" src="assets/sekil2_prototip.png" alt="ATA-PARS Prototip">
+          <div class="caption center" style="margin-bottom:0;"><b>Şekil 2.</b> ATA-PARS kule prototipi ve eksen yerleşimi.</div>
+        </div>
+      </div>
+
+      <div class="m-col">
+        <div>
+          <div class="m-sub">Deney ve sonuçlar</div>
+          <p class="exp-p">Deneyler oda ışığında, 1,0–1,5 m mesafede, 20 hedef kilitleme denemesi ve 40 açık/kapalı el hareketiyle gerçekleştirilmiştir.</p>
+          <div class="tbl-cap"><b>Tablo 2.</b> Hedeflenen ve ölçülen değerler</div>
+          <table class="data">
+            <thead><tr><th>Ölçüt</th><th class="c">Hedef</th><th class="c">Ölçülen</th></tr></thead>
+            <tbody><tr><td>Ort. merkez sapması</td><td class='c'>≤ 20 px</td><td class='c'><b>13,5 px</b></td></tr><tr><td>Açık/kapalı el ayrımı</td><td class='c'>≥ %95</td><td class='c'><b>%97,5</b></td></tr><tr><td>Görüntü akış hızı</td><td class='c'>≥ 12 Hz</td><td class='c'><b>18 Hz</b></td></tr><tr><td>Watchdog durma süresi</td><td class='c'>≤ 250 ms</td><td class='c'><b>240 ms</b></td></tr><tr><td>Kilitleme başarısı</td><td class='c'>≥ 18/20</td><td class='c'><b>19/20</b></td></tr></tbody>
+          </table>
+        </div>
+        <div>
+          <img class="fig3-img" src="assets/sekil3_grafik.png" alt="Sapma Grafiği">
+          <div class="caption center" style="margin-bottom:0;"><b>Şekil 3.</b> Denetim yöntemine göre ortalama sapma (px).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 & 7. ÇIKTILAR ve REFERANSLAR -->
+  <div class="row-bottom">
+    <div class="card">
+      <div class="sec-title">PROJEDEN BEKLENEN ÇIKTILAR VE KAZANIMLAR:</div>
+      <ul class="out-list"><li><b>Çıktılar: </b>Çalışan iki eksenli ATA-PARS prototipi, birleşik masaüstü/mobil komuta yazılımı ve açık kaynak kod deposu.</li><li><b>Yararlanıcılar: </b>Eğitim amaçlı robotik laboratuvarları, otonom gözetleme ve görsel servo kontrolü ders uygulamaları.</li><li><b>Kazanımlar: </b>Görsel servo kontrolü, gecikmeli kapalı döngü denetim, gömülü seri haberleşme ve mobil arayüz geliştirme.</li><li><b>Geliştirme: </b>İlerleyen aşamada YOLO tabanlı sarı/yeşil dost-düşman balon ayırt etme modülünün sahada eğitilmesi, enkoder ile mutlak açı geri beslemesi eklenmesi ve sabit IP/otonom güç yapısına geçilmesi planlanmaktadır.</li></ul>
+    </div>
+
+    <div class="card ref-box">
+      <div>
+        <div class="sec-title">REFERANSLAR VE BİLGİLENDİRMELER:</div>
+        <div class="refs"><p>1. Corke, P. (2017). Robotics, Vision and Control (2. bs.). Springer.</p><p>2. Lugaresi, C. vd. (2019). MediaPipe: A framework for building perception pipelines. arXiv:1906.08172.</p><p>3. Bradski, G. (2000). The OpenCV Library. Dr. Dobb's Journal, 25(11), 120–125.</p><p>4. Espressif Systems. (2024). ESP32-CAM Teknik Belgeleri. docs.espressif.com</p></div>
+      </div>
+      <div class="qr-row">
+        <img class="qr-img" src="assets/qr_kod.png" alt="QR Kod">
+        <div class="qr-txt">Proje kaynak kodları, fotoğraflar ve canlı test videoları için QR kodu okutunuz.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

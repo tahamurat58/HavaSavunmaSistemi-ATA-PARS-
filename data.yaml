@@ -1,0 +1,21 @@
+# ATA-PARS Balon Tespit Veri Seti Yapılandırması (YOLO Formatı)
+# Eğitim sırasında train.py bu dosyayı okur.
+
+# Veri seti ana klasörü (bu dosyaya göre göreceli veya tam yol)
+path: ./dataset
+
+# Eğitim ve doğrulama görsel klasörleri (path'e göre)
+train: images/train
+val: images/val
+
+# Opsiyonel test klasörü (varsa yorum işaretini kaldırın)
+# test: images/test
+
+# Sınıf sayısı
+nc: 2
+
+# Sınıf ID -> İsim eşleşmesi
+# ÖNEMLİ: Etiket dosyalarındaki (.txt) sınıf numaraları bu sırayla BİREBİR aynı olmalıdır!
+names:
+  0: yesil_balon
+  1: sari_balon

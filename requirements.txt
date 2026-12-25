@@ -1,0 +1,9 @@
+# ATA-PARS Hava Savunma Sistemi Maketi - Python Bağımlılıkları
+# Python 3.10 veya üzeri gereklidir.
+# Kurulum: pip install -r requirements.txt
+
+ultralytics>=8.3.0
+opencv-python>=4.8.0
+pyserial>=3.5
+numpy>=1.24.0
+PyYAML>=6.0

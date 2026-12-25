@@ -1,0 +1,5 @@
+# Bu klasörlere veri setinizi yerleştirin (detaylar: docs/VERI_SETI_REHBERI.md)
+#   images/train/  -> eğitim görselleri (.jpg / .png)
+#   images/val/    -> doğrulama görselleri (.jpg / .png)
+#   labels/train/  -> eğitim etiketleri (.txt)
+#   labels/val/    -> doğrulama etiketleri (.txt)

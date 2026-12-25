@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Büyük indirilebilir model dosyaları (kod ilk çalıştırmada otomatik indirir)
+models/*.task
+models/*.pt
+*.pt
+
+# Eski taslak poster dosyaları
+poster/G01_ATAPARS_Poster.*
+poster/__pycache__/
