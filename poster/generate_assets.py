@@ -257,7 +257,7 @@ def build_qr_code(out_path: Path, url: str) -> None:
         version=None,
         error_correction=qrcode.constants.ERROR_CORRECT_M,
         box_size=12,
-        border=2,
+        border=3,
     )
     qr.add_data(url)
     qr.make(fit=True)

@@ -608,11 +608,12 @@ def build_html_and_pdf(html_path: Path, pdf_path: Path, leader: str, researchers
   .row-bottom > .card {{ height: 100%; }}
   .out-list {{ padding-left: 4.5mm; font-size: 11.4pt; line-height: 1.20; text-align: justify; }}
   .out-list li {{ margin-bottom: 1.35mm; }}
-  .ref-box {{ display: flex; flex-direction: column; justify-content: space-between; }}
-  .refs p {{ font-size: 9.0pt; line-height: 1.16; margin-bottom: 0.7mm; overflow-wrap: anywhere; }}
-  .qr-row {{ display: flex; align-items: center; gap: 3.0mm; margin-top: 0.8mm; }}
-  .qr-img {{ width: 21.0mm; height: 21.0mm; object-fit: contain; flex-shrink: 0; }}
-  .qr-txt {{ font-size: 9.4pt; line-height: 1.20; }}
+  .ref-box {{ display: flex; flex-direction: column; justify-content: flex-start; padding: 3.0mm 4.6mm 3.2mm 4.6mm; }}
+  .ref-box .sec-title {{ margin-bottom: 1.0mm; }}
+  .refs p {{ font-size: 9.0pt; line-height: 1.13; margin-bottom: 0.55mm; overflow-wrap: anywhere; }}
+  .qr-row {{ display: flex; align-items: center; gap: 2.8mm; margin-top: 1.4mm; }}
+  .qr-img {{ width: 20.8mm; height: 20.8mm; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }}
+  .qr-txt {{ font-size: 9.3pt; line-height: 1.18; }}
 </style>
 </head>
 <body>
