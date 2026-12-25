@@ -280,15 +280,15 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
     bg.fore_color.rgb = BG_BLUE
 
     # ================== 1) BAŞLIK KUTUSU ==================
-    _add_card(slide, 11.8, 6.5, 273.4, 51.5)
+    _add_card(slide, 11.8, 6.0, 273.4, 50.0)
 
     # Kayseri Üniversitesi logosu (en-boy 1:1 kilitli!)
     logo_path = ASSETS_DIR / "kayseri_uni_logo.png"
     if logo_path.exists():
-        slide.shapes.add_picture(str(logo_path), Mm(17.5), Mm(10.2), width=Mm(44.0), height=Mm(44.0))
+        slide.shapes.add_picture(str(logo_path), Mm(17.5), Mm(9.5), width=Mm(43.0), height=Mm(43.0))
 
     # Başlık + Meta + Bölüm
-    tf_hdr = _add_textbox(slide, 67.5, 8.6, 212.0, 47.5)
+    tf_hdr = _add_textbox(slide, 67.5, 7.8, 212.0, 46.2)
     p = tf_hdr.paragraphs[0]
     p.alignment = PP_ALIGN.CENTER
     p.space_after = Pt(0.8)
@@ -302,14 +302,14 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
     for idx, (lbl, val) in enumerate(meta_lines):
         pm = tf_hdr.add_paragraph()
         pm.alignment = PP_ALIGN.LEFT
-        pm.space_before = Pt(2.0 if idx == 0 else 0.1)
+        pm.space_before = Pt(1.8 if idx == 0 else 0.1)
         pm.space_after = Pt(0.1)
         _add_run(pm, "    " + lbl, 12.0, bold=True)
         _add_run(pm, val, 12.0, bold=False)
 
     p_dept = tf_hdr.add_paragraph()
     p_dept.alignment = PP_ALIGN.CENTER
-    p_dept.space_before = Pt(2.2)
+    p_dept.space_before = Pt(2.0)
     p_dept.space_after = Pt(0.4)
     _add_run(p_dept, DEPARTMENT, 16.0, bold=True)
 
@@ -318,13 +318,13 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
     _add_run(p_sub, COURSE_SUB, 10.5, bold=False, color=TEXT_MUTED)
 
     # ================== 2) PROJENİN ÖZETİ ==================
-    _add_card(slide, 11.8, 61.6, 273.4, 45.5)
-    tf_abs = _add_textbox(slide, 17.0, 65.0, 263.0, 39.5)
+    _add_card(slide, 11.8, 59.8, 273.4, 43.5)
+    tf_abs = _add_textbox(slide, 17.0, 63.0, 263.0, 37.5)
     _add_section_heading(tf_abs, "PROJENİN ÖZETİ:")
 
     p_abs = tf_abs.add_paragraph()
     p_abs.alignment = PP_ALIGN.JUSTIFY
-    p_abs.space_after = Pt(2.5)
+    p_abs.space_after = Pt(2.2)
     _add_run(p_abs, ABSTRACT_TEXT, 12.0)
 
     p_kw = tf_abs.add_paragraph()
@@ -333,34 +333,34 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
     _add_run(p_kw, KEYWORDS, 12.0)
 
     # ================== 3) PROJENİN AMAÇ VE HEDEFLERİ ==================
-    _add_card(slide, 11.8, 110.7, 134.2, 76.5)
-    tf_aim = _add_textbox(slide, 17.0, 114.2, 123.8, 70.0)
+    _add_card(slide, 11.8, 107.1, 134.2, 81.0)
+    tf_aim = _add_textbox(slide, 17.0, 110.5, 123.8, 74.5)
     _add_section_heading(tf_aim, "PROJENİN AMAÇ VE HEDEFLERİ:")
 
     p_p = tf_aim.add_paragraph()
     p_p.alignment = PP_ALIGN.JUSTIFY
-    p_p.space_after = Pt(2.5)
+    p_p.space_after = Pt(2.2)
     _add_run(p_p, PURPOSE_TEXT, 11.8)
 
     p_gh = tf_aim.add_paragraph()
-    p_gh.space_after = Pt(1.2)
+    p_gh.space_after = Pt(1.0)
     _add_run(p_gh, "Ölçülebilir hedefler", 11.8, bold=True)
 
     for g in GOALS:
         pg = tf_aim.add_paragraph()
         pg.alignment = PP_ALIGN.JUSTIFY
-        pg.space_after = Pt(1.0)
+        pg.space_after = Pt(0.9)
         _add_run(pg, "• " + g, 11.5)
 
     p_sc = tf_aim.add_paragraph()
     p_sc.alignment = PP_ALIGN.JUSTIFY
-    p_sc.space_before = Pt(2.0)
+    p_sc.space_before = Pt(1.8)
     _add_run(p_sc, "Başarı ölçütü: ", 11.8, bold=True)
     _add_run(p_sc, SUCCESS_CRITERION, 11.5)
 
     # ================== 4) PROJENİN ÖZGÜN DEĞERİ ==================
-    _add_card(slide, 151.0, 110.7, 134.2, 76.5)
-    tf_orig = _add_textbox(slide, 156.2, 114.2, 123.8, 70.0)
+    _add_card(slide, 151.0, 107.1, 134.2, 81.0)
+    tf_orig = _add_textbox(slide, 156.2, 110.5, 123.8, 74.5)
     _add_section_heading(tf_orig, "PROJENİN ÖZGÜN DEĞERİ:")
 
     for title_part, desc_part in ORIGINALITY_ITEMS:
@@ -371,15 +371,15 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
         _add_run(po, desc_part, 11.5)
 
     # ================== 5) PROJENİN MATERYALİ VE YÖNTEMİ ==================
-    _add_card(slide, 11.8, 190.8, 273.4, 162.0)
-    tf_mh = _add_textbox(slide, 17.0, 194.0, 263.0, 6.4)
+    _add_card(slide, 11.8, 191.9, 273.4, 159.5)
+    tf_mh = _add_textbox(slide, 17.0, 195.0, 263.0, 6.0)
     _add_section_heading(tf_mh, "PROJENİN MATERYALİ VE YÖNTEMİ:")
 
     # Şekil 1: Blok diyagramı (1:1 A3 ölçeği: 263.0 × 33.0 mm -> tüm yazılar >= 9,1 pt)
     slide.shapes.add_picture(
-        str(ASSETS_DIR / "sekil1_blok_diyagrami.png"), Mm(17.0), Mm(200.2), width=Mm(263.0), height=Mm(33.0)
+        str(ASSETS_DIR / "sekil1_blok_diyagrami.png"), Mm(17.0), Mm(201.0), width=Mm(263.0), height=Mm(33.0)
     )
-    tf_c1 = _add_textbox(slide, 17.0, 233.5, 263.0, 4.8)
+    tf_c1 = _add_textbox(slide, 17.0, 234.2, 263.0, 4.6)
     pc1 = tf_c1.paragraphs[0]
     pc1.alignment = PP_ALIGN.LEFT
     _add_run(pc1, "Şekil 1. ", 10.0, bold=True)
@@ -389,53 +389,53 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
         10.0,
     )
 
-    # --- Alt 3 Sütun (y = 239.2 .. 350.0 -> 110.8 mm temiz alan) ---
+    # --- Alt 3 Sütun (y = 239.6 .. 348.5 -> 108.9 mm temiz alan) ---
     # Sütun 1: Yöntem adımları (x=17.0, w=86.0)
-    tf_m1 = _add_textbox(slide, 17.0, 239.2, 86.0, 110.5)
+    tf_m1 = _add_textbox(slide, 17.0, 239.6, 86.0, 109.0)
     p_mh1 = tf_m1.paragraphs[0]
-    p_mh1.space_after = Pt(1.8)
+    p_mh1.space_after = Pt(1.6)
     _add_run(p_mh1, "Yöntem adımları", 11.0, bold=True)
     for st_title, st_desc in METHOD_STEPS:
         ps = tf_m1.add_paragraph()
         ps.alignment = PP_ALIGN.JUSTIFY
-        ps.space_after = Pt(1.8)
+        ps.space_after = Pt(1.6)
         _add_run(ps, st_title, 11.0, bold=True)
         _add_run(ps, st_desc, 11.0)
 
     # Sütun 2: Tablo 1 + Şekil 2 (x=106.5, w=84.5)
-    tf_t1 = _add_textbox(slide, 106.5, 239.2, 84.5, 4.6)
+    tf_t1 = _add_textbox(slide, 106.5, 239.6, 84.5, 4.5)
     pt1 = tf_t1.paragraphs[0]
     _add_run(pt1, "Tablo 1. ", 10.0, bold=True)
     _add_run(pt1, "Donanım ve yazılım bileşenleri", 10.0)
 
-    tbl1_shape = slide.shapes.add_table(len(HARDWARE_ROWS) + 1, 2, Mm(106.5), Mm(244.0), Mm(84.5), Mm(36.0))
+    tbl1_shape = slide.shapes.add_table(len(HARDWARE_ROWS) + 1, 2, Mm(106.5), Mm(244.2), Mm(84.5), Mm(35.0))
     _style_table(tbl1_shape.table, [24.5, 60.0], ["Bileşen", "Model / araç"], HARDWARE_ROWS)
 
     # Şekil 2: Gerçek prototip fotoğrafı (1:1 A3 ölçeği: 84.0 × 51.0 mm -> etiketler >= 9,2 pt)
     slide.shapes.add_picture(
-        str(ASSETS_DIR / "sekil2_prototip.png"), Mm(106.8), Mm(285.5), width=Mm(84.0), height=Mm(51.0)
+        str(ASSETS_DIR / "sekil2_prototip.png"), Mm(106.8), Mm(290.0), width=Mm(84.0), height=Mm(51.0)
     )
-    tf_c2 = _add_textbox(slide, 106.5, 338.0, 84.5, 9.0)
+    tf_c2 = _add_textbox(slide, 106.5, 342.0, 84.5, 6.0)
     pc2 = tf_c2.paragraphs[0]
     pc2.alignment = PP_ALIGN.CENTER
     _add_run(pc2, "Şekil 2. ", 10.0, bold=True)
     _add_run(pc2, "Kurulan ATA-PARS prototipi ve eksen yerleşimi.", 10.0)
 
     # Sütun 3: Deney + Tablo 2 + Şekil 3 (x=195.5, w=84.5)
-    tf_exp = _add_textbox(slide, 195.5, 239.2, 84.5, 26.5)
+    tf_exp = _add_textbox(slide, 195.5, 239.6, 84.5, 26.0)
     pe0 = tf_exp.paragraphs[0]
-    pe0.space_after = Pt(1.0)
+    pe0.space_after = Pt(0.8)
     _add_run(pe0, "Deney, güvenlik ve sonuçlar", 11.0, bold=True)
     pe1 = tf_exp.add_paragraph()
     pe1.alignment = PP_ALIGN.JUSTIFY
     _add_run(pe1, EXPERIMENT_INTRO, 10.6)
 
-    tf_t2 = _add_textbox(slide, 195.5, 266.2, 84.5, 4.6)
+    tf_t2 = _add_textbox(slide, 195.5, 266.2, 84.5, 4.5)
     pt2 = tf_t2.paragraphs[0]
     _add_run(pt2, "Tablo 2. ", 10.0, bold=True)
     _add_run(pt2, "Hedeflenen ve ölçülen değerler", 10.0)
 
-    tbl2_shape = slide.shapes.add_table(len(RESULTS_ROWS) + 1, 3, Mm(195.5), Mm(271.0), Mm(84.5), Mm(28.5))
+    tbl2_shape = slide.shapes.add_table(len(RESULTS_ROWS) + 1, 3, Mm(195.5), Mm(270.8), Mm(84.5), Mm(28.5))
     _style_table(
         tbl2_shape.table,
         [43.5, 20.5, 20.5],
@@ -446,17 +446,17 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
 
     # Şekil 3: 1:1 A3 ölçeği: 84.0 × 38.0 mm -> tüm yazılar >= 9,2 pt
     slide.shapes.add_picture(
-        str(ASSETS_DIR / "sekil3_grafik.png"), Mm(195.8), Mm(301.2), width=Mm(84.0), height=Mm(38.0)
+        str(ASSETS_DIR / "sekil3_grafik.png"), Mm(195.8), Mm(303.0), width=Mm(84.0), height=Mm(38.0)
     )
-    tf_c3 = _add_textbox(slide, 195.5, 340.0, 84.5, 9.0)
+    tf_c3 = _add_textbox(slide, 195.5, 342.0, 84.5, 6.0)
     pc3 = tf_c3.paragraphs[0]
     pc3.alignment = PP_ALIGN.CENTER
     _add_run(pc3, "Şekil 3. ", 10.0, bold=True)
     _add_run(pc3, "Yöntemlere göre sapma (her yöntem için n = 20).", 10.0)
 
     # ================== 6) PROJEDEN BEKLENEN ÇIKTILAR VE KAZANIMLAR ==================
-    _add_card(slide, 11.8, 356.4, 166.5, 57.1)
-    tf_out = _add_textbox(slide, 17.0, 360.0, 156.5, 51.0)
+    _add_card(slide, 11.8, 355.2, 166.5, 58.8)
+    tf_out = _add_textbox(slide, 17.0, 358.8, 156.5, 52.0)
     _add_section_heading(tf_out, "PROJEDEN BEKLENEN ÇIKTILAR VE KAZANIMLAR:")
 
     for o_lbl, o_desc in OUTCOMES_ITEMS:
@@ -467,24 +467,24 @@ def build_pptx(out_path: Path, leader: str, researchers: str) -> None:
         _add_run(po, o_desc, 11.5)
 
     # ================== 7) REFERANSLAR VE BİLGİLENDİRMELER ==================
-    _add_card(slide, 183.3, 356.4, 101.9, 57.1)
-    tf_ref = _add_textbox(slide, 188.0, 360.0, 92.5, 27.5)
+    _add_card(slide, 183.3, 355.2, 101.9, 58.8)
+    tf_ref = _add_textbox(slide, 188.0, 358.8, 92.5, 28.0)
     _add_section_heading(tf_ref, "REFERANSLAR VE BİLGİLENDİRMELER:")
 
     for ref in REFERENCES:
         pr = tf_ref.add_paragraph()
         pr.alignment = PP_ALIGN.LEFT
-        pr.space_after = Pt(1.0)
-        _add_run(pr, ref, 9.2)
+        pr.space_after = Pt(0.8)
+        _add_run(pr, ref, 9.0)
 
-    # QR kod (21.5 × 21.5 mm >= 2×2 cm kuralına tam uygun!)
+    # QR kod (21.0 × 21.0 mm >= 2×2 cm kuralına tam uygun!)
     slide.shapes.add_picture(
-        str(ASSETS_DIR / "qr_kod.png"), Mm(188.5), Mm(388.8), width=Mm(21.5), height=Mm(21.5)
+        str(ASSETS_DIR / "qr_kod.png"), Mm(188.5), Mm(389.0), width=Mm(21.0), height=Mm(21.0)
     )
-    tf_qr = _add_textbox(slide, 212.5, 389.6, 68.0, 20.5)
+    tf_qr = _add_textbox(slide, 212.0, 390.0, 68.5, 20.0)
     pqr = tf_qr.paragraphs[0]
     pqr.alignment = PP_ALIGN.LEFT
-    _add_run(pqr, QR_NOTE, 9.5)
+    _add_run(pqr, QR_NOTE, 9.4)
 
     prs.save(str(out_path))
     print(f"[OK] Düzenlenebilir PowerPoint oluşturuldu -> {out_path}")
@@ -526,53 +526,57 @@ def build_html_and_pdf(html_path: Path, pdf_path: Path, leader: str, researchers
     position: relative;
     width: 297mm; height: 420mm;
     background: #0071C1;
-    padding: 6.5mm 11.8mm 6.5mm 11.8mm;
-    display: flex; flex-direction: column; gap: 3.6mm;
+    padding: 6.0mm 11.8mm 6.0mm 11.8mm;
+    display: flex; flex-direction: column; gap: 3.8mm;
   }}
   .card {{
     background: #FFFFFF;
     border-radius: 4.2mm;
-    padding: 3.6mm 5.0mm;
+    padding: 3.5mm 5.0mm;
     overflow: hidden;
   }}
   .sec-title {{
     font-size: 12pt; font-weight: 700; text-decoration: underline;
-    text-transform: uppercase; margin-bottom: 1.6mm; letter-spacing: 0.1px;
+    text-transform: uppercase; margin-bottom: 1.5mm; letter-spacing: 0.1px;
   }}
   /* 1. BAŞLIK */
   .header-card {{
-    height: 51.5mm;
+    height: 50.0mm; flex-shrink: 0;
     display: flex; align-items: center; gap: 5.5mm;
-    padding: 3.0mm 5.5mm;
+    padding: 2.6mm 5.5mm;
   }}
-  .logo {{ width: 44mm; height: 44mm; object-fit: contain; flex-shrink: 0; }}
+  .logo {{ width: 43mm; height: 43mm; object-fit: contain; flex-shrink: 0; }}
   .hdr-right {{ flex: 1; display: flex; flex-direction: column; justify-content: center; }}
   .proj-title {{
-    font-size: 18.5pt; font-weight: 700; text-align: center; line-height: 1.14;
-    margin-bottom: 1.4mm;
+    font-size: 18.5pt; font-weight: 700; text-align: center; line-height: 1.13;
+    margin-bottom: 1.3mm;
   }}
-  .meta {{ font-size: 12pt; line-height: 1.24; margin-left: 6mm; margin-bottom: 1.4mm; }}
+  .meta {{ font-size: 12pt; line-height: 1.23; margin-left: 6mm; margin-bottom: 1.3mm; }}
   .dept {{ font-size: 16pt; font-weight: 700; text-align: center; line-height: 1.10; }}
-  .course-sub {{ font-size: 10.5pt; color: #374151; text-align: center; margin-top: 0.4mm; }}
+  .course-sub {{ font-size: 10.5pt; color: #374151; text-align: center; margin-top: 0.3mm; }}
 
   /* 2. ÖZET */
-  .abs-card {{ height: 45.5mm; }}
-  .abs-text {{ font-size: 12pt; line-height: 1.20; text-align: justify; margin-bottom: 1.6mm; }}
+  .abs-card {{ height: 43.5mm; flex-shrink: 0; }}
+  .abs-text {{ font-size: 12pt; line-height: 1.19; text-align: justify; margin-bottom: 1.5mm; }}
   .kw {{ font-size: 12pt; }}
 
   /* 3-4. İKİLİ SATIR */
-  .row-2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 4.8mm; height: 76.5mm; }}
-  .body-p {{ font-size: 11.8pt; line-height: 1.19; text-align: justify; margin-bottom: 1.5mm; }}
-  .sub-h {{ font-size: 11.8pt; font-weight: 700; margin-bottom: 0.9mm; }}
-  ul.clean {{ padding-left: 4.5mm; font-size: 11.5pt; line-height: 1.19; text-align: justify; }}
-  ul.clean li {{ margin-bottom: 0.9mm; }}
-  .orig-list {{ padding-left: 4.5mm; font-size: 11.6pt; line-height: 1.21; text-align: justify; }}
-  .orig-list li {{ margin-bottom: 1.8mm; }}
+  .row-2 {{
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4.8mm;
+    height: 81.0mm; flex-shrink: 0;
+  }}
+  .row-2 > .card {{ height: 100%; }}
+  .body-p {{ font-size: 11.8pt; line-height: 1.18; text-align: justify; margin-bottom: 1.4mm; }}
+  .sub-h {{ font-size: 11.8pt; font-weight: 700; margin-bottom: 0.8mm; }}
+  ul.clean {{ padding-left: 4.5mm; font-size: 11.5pt; line-height: 1.18; text-align: justify; }}
+  ul.clean li {{ margin-bottom: 0.75mm; }}
+  .orig-list {{ padding-left: 4.5mm; font-size: 11.5pt; line-height: 1.20; text-align: justify; }}
+  .orig-list li {{ margin-bottom: 1.6mm; }}
 
   /* 5. MATERYAL VE YÖNTEM */
-  .method-card {{ height: 164.0mm; display: flex; flex-direction: column; }}
+  .method-card {{ height: 159.5mm; flex-shrink: 0; display: flex; flex-direction: column; }}
   .fig1-img {{ width: 263.0mm; height: 33.0mm; object-fit: contain; display: block; margin: 0 auto; }}
-  .caption {{ font-size: 10pt; line-height: 1.13; margin-top: 0.4mm; margin-bottom: 1.2mm; }}
+  .caption {{ font-size: 10pt; line-height: 1.13; margin-top: 0.4mm; margin-bottom: 1.0mm; }}
   .caption.center {{ text-align: center; }}
   .method-grid {{
     flex: 1;
@@ -580,26 +584,30 @@ def build_html_and_pdf(html_path: Path, pdf_path: Path, leader: str, researchers
     align-items: stretch;
   }}
   .m-col {{ display: flex; flex-direction: column; justify-content: space-between; }}
-  .m-sub {{ font-size: 11pt; font-weight: 700; margin-bottom: 0.8mm; }}
-  .steps p {{ font-size: 11pt; line-height: 1.17; text-align: justify; margin-bottom: 1.5mm; }}
-  .tbl-cap {{ font-size: 10pt; margin-bottom: 0.6mm; }}
+  .m-sub {{ font-size: 11pt; font-weight: 700; margin-bottom: 0.7mm; }}
+  .steps p {{ font-size: 11pt; line-height: 1.16; text-align: justify; margin-bottom: 1.3mm; }}
+  .tbl-cap {{ font-size: 10pt; margin-bottom: 0.5mm; }}
   table.data {{
-    width: 100%; border-collapse: collapse; font-size: 9.7pt; margin-bottom: 1.2mm;
+    width: 100%; border-collapse: collapse; font-size: 9.7pt; margin-bottom: 1.0mm;
   }}
   table.data th, table.data td {{
-    border: 0.35mm solid #B8CFE2; padding: 0.65mm 1.3mm; line-height: 1.12;
+    border: 0.35mm solid #B8CFE2; padding: 0.58mm 1.3mm; line-height: 1.11;
   }}
   table.data th {{ background: #DCEEFB; font-weight: 700; text-align: left; }}
   table.data tr:nth-child(even) td {{ background: #F6FAFE; }}
   table.data .c {{ text-align: center; }}
-  .fig2-img {{ width: 84.0mm; height: 51.0mm; object-fit: contain; display: block; margin: 1.0mm auto 0.6mm; }}
-  .exp-p {{ font-size: 10.6pt; line-height: 1.14; text-align: justify; margin-bottom: 1.2mm; }}
-  .fig3-img {{ width: 84.0mm; height: 38.0mm; object-fit: contain; display: block; margin: 0.8mm auto 0.5mm; }}
+  .fig2-img {{ width: 84.0mm; height: 51.0mm; object-fit: contain; display: block; margin: 0.6mm auto 0.5mm; }}
+  .exp-p {{ font-size: 10.5pt; line-height: 1.13; text-align: justify; margin-bottom: 0.9mm; }}
+  .fig3-img {{ width: 84.0mm; height: 38.0mm; object-fit: contain; display: block; margin: 0.6mm auto 0.4mm; }}
 
   /* 6-7. ALT SATIR */
-  .row-bottom {{ display: grid; grid-template-columns: 166.5mm 1fr; gap: 4.8mm; flex: 1; }}
-  .out-list {{ padding-left: 4.5mm; font-size: 11.4pt; line-height: 1.19; text-align: justify; }}
-  .out-list li {{ margin-bottom: 1.3mm; }}
+  .row-bottom {{
+    display: grid; grid-template-columns: 166.5mm 1fr; gap: 4.8mm;
+    height: 58.8mm; flex-shrink: 0;
+  }}
+  .row-bottom > .card {{ height: 100%; }}
+  .out-list {{ padding-left: 4.5mm; font-size: 11.4pt; line-height: 1.20; text-align: justify; }}
+  .out-list li {{ margin-bottom: 1.35mm; }}
   .ref-box {{ display: flex; flex-direction: column; justify-content: space-between; }}
   .refs p {{ font-size: 9.0pt; line-height: 1.16; margin-bottom: 0.7mm; overflow-wrap: anywhere; }}
   .qr-row {{ display: flex; align-items: center; gap: 3.0mm; margin-top: 0.8mm; }}
@@ -746,7 +754,7 @@ def build_html_and_pdf(html_path: Path, pdf_path: Path, leader: str, researchers
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="ATA-PARS A3 Poster Oluşturucu")
-    parser.add_argument("--grup", type=str, default="G01", help="Grup kodu (kural: GrupNo_ATAPARS_Poster.pdf)")
+    parser.add_argument("--grup", type=str, default="ROB-22", help="Grup kodu (kural: GrupNo_ATAPARS_Poster.pdf)")
     parser.add_argument("--yurutucu", type=str, default="Taha MURAT", help="Proje yürütücüsü")
     parser.add_argument("--arastirmacilar", type=str, default="Bireysel proje", help="Araştırmacılar")
     parser.add_argument(

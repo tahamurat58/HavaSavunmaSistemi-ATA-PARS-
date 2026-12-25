@@ -5,7 +5,7 @@
 
 - **Proje Yürütücüsü / Araştırmacı:** Taha MURAT
 - **Proje Danışmanı:** Dr. Öğr. Üyesi Melih ERŞEN
-- **A3 Proje Posteri:** [poster/G01_ATAPARS_Poster.pdf](poster/G01_ATAPARS_Poster.pdf)
+- **A3 Proje Posteri:** [poster/ROB-22_ATAPARS_Poster.pdf](poster/ROB-22_ATAPARS_Poster.pdf)
 
 ---
 
@@ -81,7 +81,7 @@ Bu projede açık el hareketini düşman hedef kabul eden iki eksenli (*pan-tilt
 | [`el_takip.py`](el_takip.py) | Otomatik avuç içi takip modunda hızlı başlatıcı |
 | [`main.py`](main.py) | İleri aşama (Geliştirme) YOLO tabanlı dost–düşman balon takip modülü |
 | [`tests/test_system.py`](tests/test_system.py) | Otomatik birim ve entegrasyon testleri |
-| [`poster/G01_ATAPARS_Poster.pdf`](poster/G01_ATAPARS_Poster.pdf) | Baskıya hazır A3 dikey proje posteri (`.pptx` ve üretim betikleri `poster/` klasöründedir) |
+| [`poster/ROB-22_ATAPARS_Poster.pdf`](poster/ROB-22_ATAPARS_Poster.pdf) | Baskıya hazır A3 dikey proje posteri (`.pptx` ve üretim betikleri `poster/` klasöründedir) |
 
 ---
 

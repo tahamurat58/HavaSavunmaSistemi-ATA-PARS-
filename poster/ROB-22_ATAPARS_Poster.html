@@ -18,53 +18,57 @@
     position: relative;
     width: 297mm; height: 420mm;
     background: #0071C1;
-    padding: 6.5mm 11.8mm 6.5mm 11.8mm;
-    display: flex; flex-direction: column; gap: 3.6mm;
+    padding: 6.0mm 11.8mm 6.0mm 11.8mm;
+    display: flex; flex-direction: column; gap: 3.8mm;
   }
   .card {
     background: #FFFFFF;
     border-radius: 4.2mm;
-    padding: 3.6mm 5.0mm;
+    padding: 3.5mm 5.0mm;
     overflow: hidden;
   }
   .sec-title {
     font-size: 12pt; font-weight: 700; text-decoration: underline;
-    text-transform: uppercase; margin-bottom: 1.6mm; letter-spacing: 0.1px;
+    text-transform: uppercase; margin-bottom: 1.5mm; letter-spacing: 0.1px;
   }
   /* 1. BAŞLIK */
   .header-card {
-    height: 51.5mm;
+    height: 50.0mm; flex-shrink: 0;
     display: flex; align-items: center; gap: 5.5mm;
-    padding: 3.0mm 5.5mm;
+    padding: 2.6mm 5.5mm;
   }
-  .logo { width: 44mm; height: 44mm; object-fit: contain; flex-shrink: 0; }
+  .logo { width: 43mm; height: 43mm; object-fit: contain; flex-shrink: 0; }
   .hdr-right { flex: 1; display: flex; flex-direction: column; justify-content: center; }
   .proj-title {
-    font-size: 18.5pt; font-weight: 700; text-align: center; line-height: 1.14;
-    margin-bottom: 1.4mm;
+    font-size: 18.5pt; font-weight: 700; text-align: center; line-height: 1.13;
+    margin-bottom: 1.3mm;
   }
-  .meta { font-size: 12pt; line-height: 1.24; margin-left: 6mm; margin-bottom: 1.4mm; }
+  .meta { font-size: 12pt; line-height: 1.23; margin-left: 6mm; margin-bottom: 1.3mm; }
   .dept { font-size: 16pt; font-weight: 700; text-align: center; line-height: 1.10; }
-  .course-sub { font-size: 10.5pt; color: #374151; text-align: center; margin-top: 0.4mm; }
+  .course-sub { font-size: 10.5pt; color: #374151; text-align: center; margin-top: 0.3mm; }
 
   /* 2. ÖZET */
-  .abs-card { height: 45.5mm; }
-  .abs-text { font-size: 12pt; line-height: 1.20; text-align: justify; margin-bottom: 1.6mm; }
+  .abs-card { height: 43.5mm; flex-shrink: 0; }
+  .abs-text { font-size: 12pt; line-height: 1.19; text-align: justify; margin-bottom: 1.5mm; }
   .kw { font-size: 12pt; }
 
   /* 3-4. İKİLİ SATIR */
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4.8mm; height: 76.5mm; }
-  .body-p { font-size: 11.8pt; line-height: 1.19; text-align: justify; margin-bottom: 1.5mm; }
-  .sub-h { font-size: 11.8pt; font-weight: 700; margin-bottom: 0.9mm; }
-  ul.clean { padding-left: 4.5mm; font-size: 11.5pt; line-height: 1.19; text-align: justify; }
-  ul.clean li { margin-bottom: 0.9mm; }
-  .orig-list { padding-left: 4.5mm; font-size: 11.6pt; line-height: 1.21; text-align: justify; }
-  .orig-list li { margin-bottom: 1.8mm; }
+  .row-2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4.8mm;
+    height: 81.0mm; flex-shrink: 0;
+  }
+  .row-2 > .card { height: 100%; }
+  .body-p { font-size: 11.8pt; line-height: 1.18; text-align: justify; margin-bottom: 1.4mm; }
+  .sub-h { font-size: 11.8pt; font-weight: 700; margin-bottom: 0.8mm; }
+  ul.clean { padding-left: 4.5mm; font-size: 11.5pt; line-height: 1.18; text-align: justify; }
+  ul.clean li { margin-bottom: 0.75mm; }
+  .orig-list { padding-left: 4.5mm; font-size: 11.5pt; line-height: 1.20; text-align: justify; }
+  .orig-list li { margin-bottom: 1.6mm; }
 
   /* 5. MATERYAL VE YÖNTEM */
-  .method-card { height: 164.0mm; display: flex; flex-direction: column; }
+  .method-card { height: 159.5mm; flex-shrink: 0; display: flex; flex-direction: column; }
   .fig1-img { width: 263.0mm; height: 33.0mm; object-fit: contain; display: block; margin: 0 auto; }
-  .caption { font-size: 10pt; line-height: 1.13; margin-top: 0.4mm; margin-bottom: 1.2mm; }
+  .caption { font-size: 10pt; line-height: 1.13; margin-top: 0.4mm; margin-bottom: 1.0mm; }
   .caption.center { text-align: center; }
   .method-grid {
     flex: 1;
@@ -72,26 +76,30 @@
     align-items: stretch;
   }
   .m-col { display: flex; flex-direction: column; justify-content: space-between; }
-  .m-sub { font-size: 11pt; font-weight: 700; margin-bottom: 0.8mm; }
-  .steps p { font-size: 11pt; line-height: 1.17; text-align: justify; margin-bottom: 1.5mm; }
-  .tbl-cap { font-size: 10pt; margin-bottom: 0.6mm; }
+  .m-sub { font-size: 11pt; font-weight: 700; margin-bottom: 0.7mm; }
+  .steps p { font-size: 11pt; line-height: 1.16; text-align: justify; margin-bottom: 1.3mm; }
+  .tbl-cap { font-size: 10pt; margin-bottom: 0.5mm; }
   table.data {
-    width: 100%; border-collapse: collapse; font-size: 9.7pt; margin-bottom: 1.2mm;
+    width: 100%; border-collapse: collapse; font-size: 9.7pt; margin-bottom: 1.0mm;
   }
   table.data th, table.data td {
-    border: 0.35mm solid #B8CFE2; padding: 0.65mm 1.3mm; line-height: 1.12;
+    border: 0.35mm solid #B8CFE2; padding: 0.58mm 1.3mm; line-height: 1.11;
   }
   table.data th { background: #DCEEFB; font-weight: 700; text-align: left; }
   table.data tr:nth-child(even) td { background: #F6FAFE; }
   table.data .c { text-align: center; }
-  .fig2-img { width: 84.0mm; height: 51.0mm; object-fit: contain; display: block; margin: 1.0mm auto 0.6mm; }
-  .exp-p { font-size: 10.6pt; line-height: 1.14; text-align: justify; margin-bottom: 1.2mm; }
-  .fig3-img { width: 84.0mm; height: 38.0mm; object-fit: contain; display: block; margin: 0.8mm auto 0.5mm; }
+  .fig2-img { width: 84.0mm; height: 51.0mm; object-fit: contain; display: block; margin: 0.6mm auto 0.5mm; }
+  .exp-p { font-size: 10.5pt; line-height: 1.13; text-align: justify; margin-bottom: 0.9mm; }
+  .fig3-img { width: 84.0mm; height: 38.0mm; object-fit: contain; display: block; margin: 0.6mm auto 0.4mm; }
 
   /* 6-7. ALT SATIR */
-  .row-bottom { display: grid; grid-template-columns: 166.5mm 1fr; gap: 4.8mm; flex: 1; }
-  .out-list { padding-left: 4.5mm; font-size: 11.4pt; line-height: 1.19; text-align: justify; }
-  .out-list li { margin-bottom: 1.3mm; }
+  .row-bottom {
+    display: grid; grid-template-columns: 166.5mm 1fr; gap: 4.8mm;
+    height: 58.8mm; flex-shrink: 0;
+  }
+  .row-bottom > .card { height: 100%; }
+  .out-list { padding-left: 4.5mm; font-size: 11.4pt; line-height: 1.20; text-align: justify; }
+  .out-list li { margin-bottom: 1.35mm; }
   .ref-box { display: flex; flex-direction: column; justify-content: space-between; }
   .refs p { font-size: 9.0pt; line-height: 1.16; margin-bottom: 0.7mm; overflow-wrap: anywhere; }
   .qr-row { display: flex; align-items: center; gap: 3.0mm; margin-top: 0.8mm; }
